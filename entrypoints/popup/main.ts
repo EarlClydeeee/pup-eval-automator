@@ -1,5 +1,5 @@
 import './style.css';
-import { fillEvaluation, type GradeMode } from './fillEvaluation';
+import { fillEvaluation, type GradeMode } from '@/utils/fillEvaluation';
 
 document.querySelectorAll<HTMLButtonElement>('button[data-mode]').forEach((btn) => {
   btn.addEventListener('click', async () => {

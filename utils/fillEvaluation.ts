@@ -1,8 +1,8 @@
 export type GradeMode = '5' | '4' | '3' | '2' | '1' | 'random54';
 
 /**
- * Injected into the active page. Groups radios by name, scopes to form#form1
- * when present, and clicks the target rating (value match, else LTR index).
+ * Groups radios by name, scopes to form#form1 when present, and clicks the
+ * target rating (value match, else LTR index: 5→0 … 1→4).
  */
 export function fillEvaluation(mode: GradeMode): number {
   const root: ParentNode =
@@ -14,7 +14,6 @@ export function fillEvaluation(mode: GradeMode): number {
     (groups[radio.name] ??= []).push(radio);
   });
 
-  // Left-to-right: 5 -> 0, 4 -> 1, 3 -> 2, 2 -> 3, 1 -> 4
   const indexMap: Record<string, number> = {
     '5': 0,
     '4': 1,
@@ -26,12 +25,8 @@ export function fillEvaluation(mode: GradeMode): number {
   let count = 0;
 
   Object.values(groups).forEach((radios) => {
-    let targetValue: string;
-    if (mode === 'random54') {
-      targetValue = Math.random() < 0.5 ? '5' : '4';
-    } else {
-      targetValue = mode;
-    }
+    const targetValue =
+      mode === 'random54' ? (Math.random() < 0.5 ? '5' : '4') : mode;
 
     const byValue = radios.find((r) => r.value === targetValue);
     const fallbackIndex = indexMap[targetValue];
