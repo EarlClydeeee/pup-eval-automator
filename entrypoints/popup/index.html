@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Evaluation Auto-Grader</title>
+    <meta name="manifest.type" content="browser_action" />
+  </head>
+  <body>
+    <h3>Auto-Grade Form</h3>
+
+    <button class="full-btn" data-mode="5">Select All 5</button>
+    <button class="full-btn secondary-btn" data-mode="random54">
+      Randomize 5 &amp; 4
+    </button>
+
+    <div class="grid">
+      <button data-mode="5">5</button>
+      <button data-mode="4">4</button>
+      <button data-mode="3">3</button>
+      <button data-mode="2">2</button>
+      <button data-mode="1">1</button>
+    </div>
+
+    <div id="status"></div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

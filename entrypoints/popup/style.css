@@ -1,0 +1,64 @@
+body {
+  width: 220px;
+  padding: 12px;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f8f9fa;
+  color: #222;
+  margin: 0;
+}
+
+h3 {
+  margin: 0 0 10px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+button {
+  padding: 8px 0;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: #e9ecef;
+}
+
+.full-btn {
+  width: 100%;
+  padding: 9px;
+  margin-bottom: 6px;
+  background: #0d6efd;
+  color: #fff;
+  border: none;
+}
+
+.full-btn:hover {
+  background: #0b5ed7;
+}
+
+.secondary-btn {
+  background: #198754;
+}
+
+.secondary-btn:hover {
+  background: #157347;
+}
+
+#status {
+  margin-top: 8px;
+  font-size: 12px;
+  text-align: center;
+  color: #555;
+  min-height: 16px;
+}
