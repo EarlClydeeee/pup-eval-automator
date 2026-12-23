@@ -16,14 +16,27 @@ Install from the [Edge Add-ons listing](https://microsoftedge.microsoft.com/addo
 
 ### Chrome / Brave (Windows)
 
-1. Download [`Install-Chrome.bat`](https://github.com/EarlClydeeee/pup-eval-automator/releases/latest/download/Install-Chrome.bat) and double-click it.
-   It downloads the latest version, copies the install folder path to your clipboard, and opens the extensions page.
-2. Turn on **Developer mode** (top-right of the extensions page).
-3. Choose **Load unpacked**, paste the path (Ctrl+V) into the folder box, then choose **Select Folder**.
+> Chrome and Brave don't allow any downloaded file to install an extension by itself (only the Chrome Web Store can). The installer does everything it's allowed to; you finish with 3 clicks, once.
 
-Windows may show a "Windows protected your PC" prompt for the downloaded file. Choose **More info** and then **Run anyway**.
+**Step 1 - run the installer**
 
-**Updating:** run `Install-Chrome.bat` again, then select the reload icon on the Evaluation Auto-Grader card.
+Download [`Install-Chrome.bat`](https://github.com/EarlClydeeee/pup-eval-automator/releases/latest/download/Install-Chrome.bat) and double-click it. It will:
+
+- download the latest version to `%LOCALAPPDATA%\EvaluationAutoGrader`
+- copy that folder path to your clipboard
+- open your browser's extensions page
+
+If Windows shows "Windows protected your PC", choose **More info**, then **Run anyway**.
+
+**Step 2 - finish in the browser (first time only)**
+
+1. Turn on **Developer mode** (switch in the top-right of the extensions page).
+2. Choose **Load unpacked**.
+3. Paste the path (Ctrl+V) into the folder box at the top of the window, then choose **Select Folder**.
+
+The Auto-Grade panel now appears on your evaluation page. You never need to do step 2 again.
+
+**Updating:** double-click `Install-Chrome.bat` again, then select the reload icon on the Evaluation Auto-Grader card.
 
 **Mac / Linux:** download [`evaluation-auto-grader-chrome.zip`](https://github.com/EarlClydeeee/pup-eval-automator/releases/latest/download/evaluation-auto-grader-chrome.zip), unzip it, and use **Load unpacked** on the unzipped folder.
 
