@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - run: pnpm zip
+
+      - run: pnpm zip:firefox
+
+      - name: Copy assets to fixed names
+        run: |
+          mkdir -p release
+          cp .output/*-chrome.zip release/evaluation-auto-grader-chrome.zip
+          cp .output/*-firefox.zip release/evaluation-auto-grader-firefox.zip
+          cp scripts/Install-Chrome.bat release/Install-Chrome.bat
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/evaluation-auto-grader-chrome.zip
+            release/evaluation-auto-grader-firefox.zip
+            release/Install-Chrome.bat
